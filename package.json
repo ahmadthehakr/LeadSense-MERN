@@ -1,0 +1,52 @@
+{
+  "name": "leadsense",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/src/server.js",
+    "dev": "npm run build && npm start",
+    "build": "vite build client",
+    "seed:admin": "node --env-file=.env scripts/seed-super-admin.js",
+    "db:indexes": "node --env-file=.env scripts/indexes.js",
+    "test": "vitest run",
+    "test:security": "vitest run tests/security.test.js",
+    "test:e2e": "vitest run tests/browser.test.js",
+    "db:backup": "bash scripts/backup.sh",
+    "db:restore": "bash scripts/restore.sh",
+    "db:local": "node scripts/local-db.js",
+    "setup:local": "node scripts/local.js",
+    "db:drill": "node scripts/drill.js"
+  },
+  "dependencies": {
+    "@agendajs/mongo-backend": "^4.0.6",
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "agenda": "^6.2.9",
+    "argon2": "^0.45.3",
+    "cookie-parser": "^1.4.7",
+    "csv-parse": "^7.0.3",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "libphonenumber-js": "^1.13.19",
+    "mongoose": "^9.13.6",
+    "multer": "^2.5.0",
+    "nodemailer": "^11.4.1",
+    "otpauth": "^9.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "mongodb-memory-server-core": "^12.1.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "supertest": "^7.3.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
